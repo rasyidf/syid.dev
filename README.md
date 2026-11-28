@@ -1,9 +1,11 @@
 # syid.dev
 
-- `syid.dev/<key>` short links: Cloudflare Worker, map in `src/links.ts`.
-- `play.syid.dev`: Cloudflare Pages, static experiments in `play/` (one folder per experiment).
+Short links and a playground, both on Cloudflare Workers. Every push to `main` redeploys.
 
-Deploy: connect this repo in Cloudflare (Workers & Pages > Create > Import a repository) twice:
-1. Worker `syid-links` (root, uses wrangler.toml), custom domain syid.dev.
-2. Pages project `syid-play`, build output dir `play`, custom domain play.syid.dev.
-Every push to main redeploys both.
+| What | Where | Worker | Root dir |
+| --- | --- | --- | --- |
+| Short links | `syid.dev/<key>` | `syid-links` | `/` (map in `src/links.ts`) |
+| Playground | `play.syid.dev` | `syid-play` | `/play` (static files in `play/public/`) |
+
+Add a short link: add a line to `src/links.ts`, push.
+Add an experiment: create `play/public/<name>/index.html`, link it from `play/public/index.html`, push.
