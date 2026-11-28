@@ -1,11 +1,40 @@
 # syid.dev
 
-Short links and a playground, both on Cloudflare Workers. Every push to `main` redeploys.
+Short links and a playground by Muhammad Fahmi Rasyid. One SvelteKit app on Cloudflare Workers serves both:
 
-| What | Where | Worker | Root dir |
-| --- | --- | --- | --- |
-| Short links | `syid.dev/<key>` | `syid-links` | `/` (map in `src/links.ts`) |
-| Playground | `play.syid.dev` | `syid-play` | `/play` (static files in `play/public/`) |
+- **syid.dev** — short links (`syid.dev/cv`, `/gh`, `/in`, `/x`, …) and a small home page listing them.
+- **play.syid.dev** — the playground gallery and its experiments.
 
-Add a short link: add a line to `src/links.ts`, push.
-Add an experiment: create `play/public/<name>/index.html`, link it from `play/public/index.html`, push.
+Every push to `main` deploys (Workers Builds). Branches get preview URLs.
+
+## Add a short link
+
+Edit [`src/lib/links.ts`](src/lib/links.ts) and add an entry:
+
+```ts
+{ slug: 'blog', url: 'https://rasyid.dev/blog', label: 'Blog', aliases: ['b'] },
+```
+
+Set `hidden: true` to keep it working but off the home page.
+
+## Add an experiment
+
+Create a folder in [`src/lib/experiments/`](src/lib/experiments) with two files:
+
+```
+src/lib/experiments/my-idea/
+  meta.ts            export default { title, description, date: 'YYYY-MM-DD', tags: [] }
+  Experiment.svelte  the experiment
+```
+
+It appears in the gallery at `play.syid.dev/my-idea`. Add `draft: true` to `meta.ts` to show it only in `npm run dev`.
+Experiments can use the site's CSS variables (`--accent`, `--line`, `--radius`, `--mono`, …).
+
+## Develop
+
+```sh
+npm install
+npm run dev        # http://localhost:5173, playground at /play
+npm run check
+npm run preview    # build + run on the Workers runtime
+```
