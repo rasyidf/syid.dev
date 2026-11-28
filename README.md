@@ -41,10 +41,9 @@ npm run preview    # build + run on the Workers runtime
 
 ## Cloudflare settings
 
-The Worker is `syid-links` (Workers Builds, connected to this repo). Both the production and the preview build settings use:
+The Worker is `syid-links` (Workers Builds, connected to this repo), root directory `/`.
 
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy` (production) / `npx wrangler preview` (other branches)
-- Root directory: `/`
+- Production (`main`): build command `npm run build`, deploy command `npx wrangler deploy`.
+- Previews (other branches): preview command `npm run build && npx wrangler preview`. Preview builds skip the separate build command, so the build runs inside the preview command.
 
 Custom domains: `syid.dev` and `play.syid.dev`, both on `syid-links`.
