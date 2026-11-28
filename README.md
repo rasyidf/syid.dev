@@ -38,3 +38,13 @@ npm run dev        # http://localhost:5173, playground at /play
 npm run check
 npm run preview    # build + run on the Workers runtime
 ```
+
+## Cloudflare settings
+
+The Worker is `syid-links` (Workers Builds, connected to this repo). Both the production and the preview build settings use:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` (production) / `npx wrangler preview` (other branches)
+- Root directory: `/`
+
+Custom domains: `syid.dev` and `play.syid.dev`, both on `syid-links`.
