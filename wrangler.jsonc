@@ -8,7 +8,10 @@
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"
 	},
-	"routes": [{ "pattern": "syid.dev", "custom_domain": true }],
+	"routes": [
+		{ "pattern": "syid.dev", "custom_domain": true },
+		{ "pattern": "play.syid.dev", "custom_domain": true }
+	],
 	"workers_dev": true,
 	"preview_urls": true,
 	"previews": {}
