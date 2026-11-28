@@ -1,7 +1,0 @@
-name = "syid-links"
-main = "src/index.ts"
-compatibility_date = "2026-11-01"
-
-routes = [
-  { pattern = "syid.dev", custom_domain = true },
-]
